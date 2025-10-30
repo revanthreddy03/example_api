@@ -1,0 +1,155 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTAxZmMwNThkZWFmNjBmMmYwYWM0ZjEiLCJleHAiOjE3NjE4MzE2MjZ9.e3ChTthzYJytpAnnPgIzYflOCC0K-YgYOhDaV1BgtBY
+@building_id = 69020346f767e59c6274f528
+
+@ground_floor_id = 69023f0cc95087f51bb54c55
+@floor1_id = 69023f1dc95087f51bb54c56
+@floor2_id = 69023f22c95087f51bb54c57
+@floor3_id = 69020a73026ac34129e66256
+@terrace_floor_id = 69023f2bc95087f51bb54c58
+
+@floor1_room1_id =  69020384f767e59c6274f52a
+@floor2_room2_id =  69020384f767e59c6274f52a
+@floor3_room3_id =  69020384f767e59c6274f52a
+@floor1_room101_id =  69020384f767e59c6274f52a
+@terrace_room_id = 6902403dc95087f51bb54c63
+@customer_id= 690203d7f767e59c6274f52c
+
+
+
+### Login and get JWT token
+POST http://localhost:8000/owners/login
+Content-Type: application/json
+
+{
+  "phone_number": "1111111111",
+  "password": "pass123"
+}
+
+
+
+###Get building
+GET http://localhost:8000/buildings/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Create a Building
+POST http://localhost:8000/buildings/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Sunrise PG",
+  "address": "123 MG Road",
+  "city": "Bangalore"
+}
+
+
+
+### Get floors
+GET http://localhost:8000/floors/?building_id={{building_id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### delete floor
+DELETE http://localhost:8000/floors/69023e82c95087f51bb54c53
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Create a Floor
+POST http://localhost:8000/floors/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "building_id": "{{building_id}}",
+  "floor_number": "Ground Floor"
+}
+
+### Create a Floor2
+POST http://localhost:8000/floors/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "building_id": "{{building_id}}",
+  "floor_number": "Terrace"
+}
+
+### Create a Floor3
+POST http://localhost:8000/floors/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "building_id": "{{building_id}}",
+  "floor_number": 3
+}
+
+### Get rooms
+GET http://localhost:8000/rooms/?floor_id={{ground_floor_id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Create a Room
+POST http://localhost:8000/rooms/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "floor_id": "{{terrace_floor_id}}",
+  "room_number": "T1"
+}
+
+
+
+### Get beds
+GET http://localhost:8000/beds/?room_id={{terrace_room_id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Delete bed
+DELETE  http://localhost:8000/beds/69021b3d49941c1bac230c44
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### Create a Bed
+POST http://localhost:8000/beds/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "room_id": "69023fb7c95087f51bb54c5a",
+  "bed_number": "1"
+}
+
+
+
+### Create a Customer
+POST http://localhost:8000/customers/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Ravi Kumar",
+  "phone_number": "9876543211",
+  "email": "ravi@example.com",
+  "gender": "Male",
+  "address": "456 Residency Road",
+  "id_proof": "Aadhar-1234",
+  "emergency_contact": "9876543212"
+}
+
+
+
+### Create a Booking
+POST http://localhost:8000/bookings/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customer_id": "{{customer_id}}",
+  "bed_id": "{{}}",
+  "start_date": "2025-11-01",
+  "end_date": "2026-03-31",
+  "notes": "Initial booking"
+}
